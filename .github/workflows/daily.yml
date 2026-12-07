@@ -1,0 +1,18 @@
+name: Daily maintenance
+# Tops up recurring-event dates and keeps the demo backend active (free-plan backends pause after 7 idle days).
+on:
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run daily job
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://dc.localtech.events' }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          curl --fail-with-body -sS -X POST -H "x-cron-secret: $CRON_SECRET" "$SITE_URL/api/cron/daily"
+          curl --fail -sS -o /dev/null "$SITE_URL/"
