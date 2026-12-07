@@ -135,7 +135,7 @@ async function main() {
       const series = {
         group_id: gid, title: s.title, description: s.description, venue_name: s.venue === "Online" ? null : s.venue,
         address: s.address || null, online_url: s.online ?? null, rrule: s.rule, first_starts_at: firstStartsAt.toISOString(),
-        duration_minutes: s.minutes, timezone: TZ, until: null, created_by: creator,
+        duration_minutes: s.minutes, timezone: TZ, until: null, created_by: creator, tags: [] as string[],
       };
       const [sr] = await insert<{ id: number }>("event_series", [series], "id");
       for (const o of occurrences(series, firstStartsAt, new Date(now + HORIZON_DAYS * DAY))) {
